@@ -1,73 +1,68 @@
-# React + TypeScript + Vite
+# 📝 Task Manager - Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interfaz de usuario moderna para la gestión de tareas basada en metodologías ágiles (Kanban). Construida con un enfoque en rendimiento, tipado fuerte y escalabilidad.
 
-Currently, two official plugins are available:
+## 🎨 Vista Previa
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+El dashboard presenta un tablero Kanban con columnas de estado (Pendiente, En Proceso, Completado) y una interfaz limpia impulsada por Tailwind CSS.
 
-## React Compiler
+## 🛠️ Stack Tecnológico
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Framework:** [Vite](https://vitejs.dev/) + [React 18](https://reactjs.org/)
+- **Lenguaje:** [TypeScript](https://www.typescriptlang.org/)
+- **Estilos:** [Tailwind CSS](https://tailwindcss.com/)
+- **Cliente HTTP:** [Axios](https://axios-http.com/) con patrón Wrapper.
+- **Enrutado:** [React Router Dom v6](https://reactrouter.com/)
 
-## Expanding the ESLint configuration
+## 🏗️ Arquitectura del Proyecto
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Se implementó una arquitectura por capas para facilitar el mantenimiento:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **`api/`**: Wrapper de Axios para centralizar la configuración de red y deconstrucción de respuestas.
+- **`services/`**: Capa de abstracción de lógica de negocio que interactúa con el API client.
+- **`guards/`**: Protección de rutas (Auth Guards) para manejar sesiones privadas.
+- **`context/`**: Estado global de autenticación.
+- **`components/`**: Componentes atómicos y de layout (Navbar, Sections, TaskCard).
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🚀 Instalación y Uso
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1.  **Clonar el repositorio:**
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+    ```bash
+    git clone [https://github.com/odavid10/tm-frontend.git](https://github.com/odavid10/tm-frontend.git)
+    cd task-manager-frontend
+    ```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+2.  **Instalar dependencias:**
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+    ```bash
+    npm install
+    ```
+
+3.  **Configurar variables de entorno:**
+    Crea un archivo `.env` en la raíz con la URL de tu API:
+
+    ```env
+    VITE_API_BASE_URL=http://localhost:3000/api
+    ```
+
+4.  **Ejecutar en desarrollo:**
+
+    ```bash
+    npm run dev
+    ```
+
+5.  **Construir para producción:**
+    ```bash
+    npm run build
+    ```
+
+## 🔐 Protección de Rutas
+
+La aplicación cuenta con un sistema de seguridad que verifica la existencia de un token JWT en el `localStorage`. Si un usuario intenta acceder al `/dashboard` sin sesión, es redirigido automáticamente al `/login`.
+
+## 📦 Scripts Disponibles
+
+- `npm run dev`: Inicia el servidor de desarrollo de Vite.
+- `npm run build`: Genera los archivos optimizados en la carpeta `dist/`.
+- `npm run lint`: Ejecuta ESLint para asegurar la calidad del código.
